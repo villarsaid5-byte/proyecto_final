@@ -1,4 +1,5 @@
 const path = require('path');
+const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = (_env, argv) => ({
@@ -48,6 +49,14 @@ module.exports = (_env, argv) => ({
         extensions: ['.js', '.jsx']
     },
     plugins: [
+        new webpack.DefinePlugin({
+            'process.env.API_BASE_URL': JSON.stringify(
+                process.env.API_BASE_URL
+                    || (argv.mode === 'development'
+                        ? 'http://localhost:3000/api'
+                        : '')
+            )
+        }),
         new HtmlWebpackPlugin({
             template: './index.html'
         })

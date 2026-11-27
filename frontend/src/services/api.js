@@ -1,8 +1,14 @@
 
-const API_URL = 'http://localhost:3000/api';
+const API_URL = process.env.API_BASE_URL.replace(/\/+$/, '');
 
 export const api = {
     async request(endpoint, options = {}) {
+        if (!API_URL) {
+            throw new Error(
+                'La URL del backend no está configurada. Define API_BASE_URL para el despliegue.'
+            );
+        }
+
         const response = await fetch(`${API_URL}${endpoint}`, {
             ...options,
             headers: {
