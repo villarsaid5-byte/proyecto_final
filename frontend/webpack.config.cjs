@@ -1,7 +1,7 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
-module.exports = {
+module.exports = (_env, argv) => ({
     entry: './src/main.jsx',
     output: {
         path: path.resolve(__dirname, 'dist'),
@@ -20,7 +20,13 @@ module.exports = {
                     options: {
                         presets: [
                             '@babel/preset-env',
-                            ['@babel/preset-react', { runtime: 'automatic' }]
+                            [
+                                '@babel/preset-react',
+                                {
+                                    runtime: 'automatic',
+                                    development: argv.mode === 'development'
+                                }
+                            ]
                         ]
                     }
                 }
@@ -49,4 +55,4 @@ module.exports = {
     devServer: {
         port: 5173
     }
-};
+});
